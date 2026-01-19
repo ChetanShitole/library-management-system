@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=\, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body >
+    <div class="nav" >
+       <a href="dashboard.html">Dashboard</a>
+       <a href="add_book.html">Add Book</a>
+       <a href="books.html">Books</a>
+       <a href="issue.html">Issue Book</a>
+<a href="#" onclick="logout()">Logout</a>
+    
+ 
+    </div>
+    <h2 style="text-align: center;">Library Dashboard</h2>
+    
+    <div class="grid">
+        <div class="card">Total books <br> <b id="total"></b> </br></div>
+        <div class="card">Total issued books <br> <b id="issued"></b> </br></div>
+        <div class="card">Available <br> <b id="available"></b> </br></div>
+    </div>
+</body>
+<script>
+
+if(localStorage.getItem("login")!="true")
+{
+    window.location.href="login.html";
+}
+let books=JSON.parse(localStorage.getItem("books"))||[]; 
+total.innerText=books.length;   
+let issuedBooks=JSON.parse(localStorage.getItem("issuedBooks"))||[];
+issued.innerText=issuedBooks.length;
+available.innerText=books.length - issuedBooks.length;
+
+function logout() {
+    //localStorage.setItem("login","false");
+    localStorage.removeItem("login");
+    window.location.href="login.html";
+}
+
+</script>
+</html>

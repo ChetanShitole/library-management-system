@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=\, initial-scale=1.0">
+    <title >add book</title>
+        <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+    
+     
+     <div  class="nav">
+       <a href="dashboard.html">Dashboard</a>
+       <a href="books.html">Books</a>
+      
+    
+
+    </div> 
+ <h2 style="text-align: center;">Add Book</h2>
+    <form id="form11">
+      
+        <input type="text" id="name" placeholder="Book Name" required><br>
+        <input type="text" id="author" placeholder="Author Name" required><br>
+        <button >Add Book</button>
+        
+    </form>
+</body>
+
+<script>
+    
+if(localStorage.getItem("login")!="true")
+{
+    window.location.href="login.html";
+}
+ let books=JSON.parse(localStorage.getItem("books"))||[];
+
+document.getElementById("form11").addEventListener("submit",function(e){
+    e.preventDefault();
+     let name1 = document.getElementById("name").value;
+    let author1 = document.getElementById("author").value;
+   
+   books.push({ name: name1, author: author1 });
+
+    localStorage.setItem("books",JSON.stringify(books));
+    alert("Book Added Successfully");
+});
+</script>
+</html>

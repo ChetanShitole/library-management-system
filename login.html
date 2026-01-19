@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <form id="loginform">
+        <h2>Library Login</h2>
+            <input type="text" id="username1"   placeholder="username"><br>
+            <input type="password"  id="password1"  placeholder="password"><br>
+            <button type="submit" id="btn1">Login</button>
+            <p>username : admin / password : admin123</p>
+    </form>
+</body>
+
+<script>
+
+    localStorage.setItem("admin", JSON.stringify({username:"admin", password:"admin123"}));
+
+  
+     document.getElementById("loginform").addEventListener("submit",function(e){
+            e.preventDefault();
+        let user=username1.value;
+        let pass=password1.value;
+        let admin=JSON.parse(localStorage.getItem("admin"));
+
+            if(user===admin.username && pass===admin.password){
+                localStorage.setItem("login","true");
+                window.location.href="dashboard.html";
+                alert("Login Successful");
+              }
+            else
+            {
+                alert("Invalid Credentials");
+            }
+        });
+    
+</script>
+
+   </html>
